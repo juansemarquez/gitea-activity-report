@@ -300,43 +300,6 @@ def build_markdown(user, days, repos_data, prs, last_commit_date):
     return "\n".join(lines)
 
 # =========================
-# MAIN_POR_PANTALLA
-# =========================
-
-def main_por_pantalla():
-    args = parse_args()
-    repos = get_user_repos(GITEA_DB, args.user)
-    print()
-    print(f"Usuario: {args.user}")
-    print()
-
-    for repo in repos:
-        print("=" * 70)
-        print(repo["name"])
-
-        if not repo["path"] or not repo["path"].exists():
-            print("No existe el repo" + str(repo['path']))
-            continue
-
-        raw = run_git(repo["path"], args.days)
-        commits = parse_git_log(raw)
-        commits, ignorados = filtrar_commits(commits)
-        total_plus = sum(c["plus"] for c in commits)
-        total_minus = sum(c["minus"] for c in commits)
-        print(f"Commits: {len(commits)}")
-        print(f"Ignorados: {ignorados}")
-        print(f"+{total_plus}  -{total_minus}")
-        print()
-
-        for c in commits:
-            print(
-                f'{c["date"][:10]} '
-                f'{c["sha"]} '
-                f'+{c["plus"]}/-{c["minus"]} '
-                f'{c["message"]}'
-            )
-
-# =========================
 # MAIN
 # =========================
 
